@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="FORWRD helps movers update their address everywhere from one simple checklist."
+    />
+    <meta name="theme-color" content="#0b4ea2" />
+    <title>FORWRD | Move once. Update everywhere.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="#" aria-label="FORWRD home">
+          <span class="brand-mark" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+          <span>FORWRD</span>
+        </a>
+        <button class="icon-button help-button" aria-label="Help" type="button">?</button>
+      </header>
+
+      <main>
+        <section class="screen onboarding-screen is-active" id="onboarding" aria-labelledby="welcome-title">
+          <div class="onboarding-copy">
+            <span class="eyebrow"><span class="eyebrow-dot"></span> Your moving copilot</span>
+            <h1 id="welcome-title">Move once.<br /><span>Update everywhere.</span></h1>
+            <p class="intro">
+              Tell us where you’re going. We’ll build a simple, personalized checklist so
+              your important accounts come with you.
+            </p>
+
+            <div class="trust-row" aria-label="Product benefits">
+              <div><span class="trust-icon">✓</span><span>Private by design</span></div>
+              <div><span class="trust-icon">✓</span><span>No account needed</span></div>
+              <div><span class="trust-icon">✓</span><span>About 2 minutes</span></div>
+            </div>
+          </div>
+
+          <form class="address-card" id="address-form">
+            <div class="card-heading">
+              <div>
+                <span class="step-label">Step 1 of 2</span>
+                <h2>Let’s map your move</h2>
+              </div>
+              <div class="step-dots" aria-label="Step 1 of 2">
+                <span class="active"></span><span></span>
+              </div>
+            </div>
+
+            <fieldset>
+              <legend>Current or previous address</legend>
+              <p class="field-help">The place you’re leaving</p>
+              <label>
+                <span>Street address</span>
+                <input name="oldStreet" autocomplete="address-line1" placeholder="123 Main Street" required />
+              </label>
+              <label class="secondary-address-line">
+                <span>Apartment / Unit <small>Optional</small></span>
+                <input name="oldUnit" autocomplete="address-line2" placeholder="Apt 4B" />
+              </label>
+              <div class="field-grid">
+                <label>
+                  <span>City</span>
+                  <input name="oldCity" autocomplete="address-level2" placeholder="Los Angeles" required />
+                </label>
+                <label>
+                  <span>State</span>
+                  <select name="oldState" autocomplete="address-level1" required>
+                    <option value="">Select</option>
+                    <option>CA</option><option>NY</option><option>TX</option><option>FL</option>
+                    <option>IL</option><option>PA</option><option>WA</option><option>MA</option>
+                  </select>
+                </label>
+                <label>
+                  <span>ZIP code</span>
+                  <input name="oldZip" autocomplete="postal-code" inputmode="numeric" placeholder="90007" pattern="[0-9]{5}(-[0-9]{4})?" required />
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="route-divider" aria-hidden="true">
+              <span class="route-pin">●</span><span class="route-line"></span><span class="route-arrow">↓</span>
+            </div>
+
+            <fieldset>
+              <legend>New address</legend>
+              <p class="field-help">The place you’ll call home</p>
+              <label>
+                <span>Street address</span>
+                <input name="newStreet" autocomplete="address-line1" placeholder="456 Sunset Boulevard" required />
+              </label>
+              <label class="secondary-address-line">
+                <span>Apartment / Unit <small>Optional</small></span>
+                <input name="newUnit" autocomplete="address-line2" placeholder="Unit 12" />
+              </label>
+              <div class="field-grid">
+                <label>
+                  <span>City</span>
+                  <input name="newCity" autocomplete="address-level2" placeholder="Santa Monica" required />
+                </label>
+                <label>
+                  <span>State</span>
+                  <select name="newState" autocomplete="address-level1" required>
+                    <option value="">Select</option>
+                    <option>CA</option><option>NY</option><option>TX</option><option>FL</option>
+                    <option>IL</option><option>PA</option><option>WA</option><option>MA</option>
+                  </select>
+                </label>
+                <label>
+                  <span>ZIP code</span>
+                  <input name="newZip" autocomplete="postal-code" inputmode="numeric" placeholder="90401" pattern="[0-9]{5}(-[0-9]{4})?" required />
+                </label>
+              </div>
+            </fieldset>
+
+            <label class="move-date">
+              <span>Move date <small>Optional</small></span>
+              <input name="moveDate" type="date" />
+            </label>
+
+            <button class="primary-button" type="submit">
+              Build my update list <span aria-hidden="true">→</span>
+            </button>
+            <p class="privacy-note">🔒 Your addresses stay in this browser for this prototype.</p>
+          </form>
+        </section>
+
+        <section class="screen dashboard-screen" id="dashboard" aria-labelledby="dashboard-title">
+          <div class="dashboard-header">
+            <div>
+              <button class="text-button" id="back-button" type="button">← Edit addresses</button>
+              <span class="eyebrow"><span class="eyebrow-dot"></span> Your move dashboard</span>
+              <h1 id="dashboard-title">Your address update plan</h1>
+              <p>Work through the list at your pace. We’ll keep track of what’s done.</p>
+            </div>
+            <div class="progress-card">
+              <div class="progress-ring" id="progress-ring" aria-label="0 percent complete">
+                <span id="progress-percent">0%</span>
+              </div>
+              <div><strong id="progress-count">0 of 8</strong><span>accounts updated</span></div>
+            </div>
+          </div>
+
+          <section class="new-address-panel" aria-labelledby="new-address-title">
+            <div class="address-panel-heading">
+              <div>
+                <span class="panel-icon">⌂</span>
+                <div><span class="micro-label">Your new address</span><strong id="new-address-title">New home</strong></div>
+              </div>
+              <button class="copy-button copy-full" type="button" data-copy-target="full">
+                <span>▣</span> Copy full address
+              </button>
+            </div>
+            <div class="address-parts">
+              <button type="button" data-copy-target="street"><span>Street</span><strong id="copy-street"></strong><em>Copy</em></button>
+              <button type="button" data-copy-target="unit" id="copy-unit-button"><span>Apartment / Unit</span><strong id="copy-unit"></strong><em>Copy</em></button>
+              <button type="button" data-copy-target="city"><span>City</span><strong id="copy-city"></strong><em>Copy</em></button>
+              <button type="button" data-copy-target="state"><span>State</span><strong id="copy-state"></strong><em>Copy</em></button>
+              <button type="button" data-copy-target="zip"><span>ZIP code</span><strong id="copy-zip"></strong><em>Copy</em></button>
+            </div>
+          </section>
+
+          <div class="list-toolbar">
+            <div>
+              <h2>Accounts to update</h2>
+              <p>Tap an app to open it, then mark it complete when you’re done.</p>
+            </div>
+            <div class="filter-chips" role="group" aria-label="Filter accounts">
+              <button class="active" type="button" data-filter="all">All <span>8</span></button>
+              <button type="button" data-filter="todo">To do</button>
+              <button type="button" data-filter="done">Done</button>
+            </div>
+          </div>
+
+          <div class="app-groups" id="app-list"></div>
+
+          <section class="reminder-card">
+            <div class="reminder-icon">◷</div>
+            <div>
+              <span class="micro-label">A little backup</span>
+              <h3>Set a reminder for unfinished updates</h3>
+              <p>Choose when FORWRD should nudge you to finish your checklist.</p>
+            </div>
+            <select id="reminder-select" aria-label="Reminder timing">
+              <option value="">Choose a time</option>
+              <option>Tomorrow morning</option>
+              <option>In 3 days</option>
+              <option>One week from now</option>
+            </select>
+            <button class="secondary-button" id="reminder-button" type="button">Set reminder</button>
+          </section>
+
+          <div class="completion-banner" id="completion-banner" role="status">
+            <span>✓</span>
+            <div><strong>You’re all moved in.</strong><p>Every account on your list has been updated.</p></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <template id="app-card-template">
+      <article class="app-card">
+        <div class="app-icon"></div>
+        <div class="app-details">
+          <span class="priority-tag"></span>
+          <h3></h3>
+          <p></p>
+        </div>
+        <button class="open-app-button" type="button">Open app <span>↗</span></button>
+        <button class="instructions-button" type="button" aria-expanded="false">
+          Update instructions <span aria-hidden="true">⌄</span>
+        </button>
+        <label class="complete-control">
+          <input type="checkbox" />
+          <span class="custom-check">✓</span>
+          <span class="complete-label">Mark done</span>
+        </label>
+        <div class="instructions-panel" hidden>
+          <div class="instructions-heading">
+            <strong>How to update your address</strong>
+            <button class="instruction-copy-button" type="button">Copy new address</button>
+          </div>
+          <ol></ol>
+          <p class="instructions-note">Menu names may vary slightly by app version.</p>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
